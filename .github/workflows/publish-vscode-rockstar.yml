@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  id-token: write # Marketplace trusted publishing (OIDC)
 concurrency:
   group: "publish-vscode-rockstar"
   cancel-in-progress: false
@@ -75,6 +76,7 @@ jobs:
           path: vscode-rockstar/rockstar-${{ steps.version.outputs.version }}.vsix
       - name: Publish to the VS Code Marketplace
         if: steps.check.outputs.skip != 'true'
-        # env:
-        #   VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx vsce publish --no-dependencies --packagePath rockstar-${{ steps.version.outputs.version }}.vsix
+        # Trusted publishing: vsce exchanges the job's GitHub OIDC token for a short-lived
+        # Marketplace credential, so no PAT is needed. Requires vsce >= 4.1 (--oidc) and a
+        # Trusted Publishing policy on the publisher naming this repo and workflow file.
+        run: npx vsce publish --oidc --no-dependencies --packagePath rockstar-${{ steps.version.outputs.version }}.vsix

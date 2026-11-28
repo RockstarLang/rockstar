@@ -461,7 +461,7 @@ constant <Value>
 
 number <Numbër>
 	= like _ n:poetic_number { n }
-	/ d:digits&{ decimal.TryParse(d, out var _) }
+	/ d:digits&{ decimal.TryParse(d, System.Globalization.NumberStyles.Any, System.Globalization.CultureInfo.InvariantCulture, out var _) }
 		{ new Numbër(d) }
 	/ d:digits
 		#error{ $"Number {d} is out of range" }

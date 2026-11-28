@@ -9,6 +9,8 @@ on:
       - '.github/workflows/build-macos-binary.yml'
       - 'codemirror-lang-rockstar/**'
       - '.github/workflows/publish-codemirror-lang-rockstar.yml'
+      - 'vscode-rockstar/**'
+      - '.github/workflows/publish-vscode-rockstar.yml'
   workflow_dispatch:
   workflow_call:
 concurrency:

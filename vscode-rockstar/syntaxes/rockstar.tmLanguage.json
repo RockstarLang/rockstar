@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Rockstar",
+  "scopeName": "source.rockstar",
+  "comment": "Baseline only: comments, strings and numbers. Everything context-dependent comes from the extension's semantic tokens, which use the Lezer port of rockstar.peg.",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "match": "@dump\\b", "name": "keyword.other.debug.rockstar" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "include": "#line-comment" },
+        { "include": "#block-comment" },
+        { "include": "#chordpro-comment" }
+      ]
+    },
+    "line-comment": {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.rockstar"
+    },
+    "block-comment": {
+      "begin": "\\(",
+      "end": "\\)",
+      "name": "comment.block.rockstar",
+      "patterns": [{ "include": "#block-comment" }]
+    },
+    "chordpro-comment": {
+      "patterns": [
+        { "match": "\\{[^}]*\\}", "name": "comment.block.chordpro.rockstar" },
+        { "match": "\\[[^\\]]*\\]", "name": "comment.block.chordpro.rockstar" }
+      ]
+    },
+    "strings": {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.rockstar"
+    },
+    "numbers": {
+      "match": "(?<![\\w.])-?(\\d+(\\.\\d+)?|\\.\\d+)(?!\\w)",
+      "name": "constant.numeric.rockstar"
+    }
+  }
+}

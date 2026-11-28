@@ -75,6 +75,6 @@ jobs:
           path: vscode-rockstar/rockstar-${{ steps.version.outputs.version }}.vsix
       - name: Publish to the VS Code Marketplace
         if: steps.check.outputs.skip != 'true'
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        # env:
+        #   VSCE_PAT: ${{ secrets.VSCE_PAT }}
         run: npx vsce publish --no-dependencies --packagePath rockstar-${{ steps.version.outputs.version }}.vsix

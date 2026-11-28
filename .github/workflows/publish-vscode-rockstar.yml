@@ -1,0 +1,80 @@
+name: publish-vscode-rockstar
+on:
+  # Run after the engine is rebuilt, so the extension version matches the engine version
+  workflow_run:
+    workflows: ['build-rockstar-2.0']
+    types: [completed]
+    branches: ['main']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: "publish-vscode-rockstar"
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./vscode-rockstar
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # Latest main, which includes the VERSION commit pushed by build-rockstar-2.0
+          ref: main
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Get version from RockstarEnvironment.cs
+        id: version
+        run: |
+          VERSION=$(sed -n 's/.*VERSION = "v\([^"]*\)".*/\1/p' ../Starship/Rockstar.Engine/RockstarEnvironment.cs)
+          if [ -z "$VERSION" ]; then
+            echo "::error::Could not read VERSION from Starship/Rockstar.Engine/RockstarEnvironment.cs"
+            exit 1
+          fi
+          echo "Rockstar engine version: $VERSION"
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+      - name: Install dependencies
+        run: |
+          # The build regenerates the Lezer parser in ../codemirror-lang-rockstar, which needs
+          # lezer-generator. --ignore-scripts skips that package's full rollup build.
+          npm install --ignore-scripts --prefix ../codemirror-lang-rockstar
+          npm ci
+      - name: Check whether this version is already on the Marketplace
+        id: check
+        run: |
+          PUBLISHER=$(node -p "require('./package.json').publisher")
+          NAME=$(node -p "require('./package.json').name")
+          # vsce show fails if the extension has never been published, which counts as "not published".
+          if npx vsce show "$PUBLISHER.$NAME" --json 2>/dev/null \
+              | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const v=JSON.parse(s).versions.map(x=>x.version);process.exit(v.includes(process.argv[1])?0:1)})' "${{ steps.version.outputs.version }}"; then
+            echo "$PUBLISHER.$NAME ${{ steps.version.outputs.version }} is already published, skipping."
+            echo "skip=true" >> $GITHUB_OUTPUT
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
+      - name: Set extension version
+        if: steps.check.outputs.skip != 'true'
+        run: npm version "${{ steps.version.outputs.version }}" --no-git-tag-version --allow-same-version
+      - name: Test
+        if: steps.check.outputs.skip != 'true'
+        run: npm test
+      - name: Package
+        if: steps.check.outputs.skip != 'true'
+        # vscode:prepublish runs the minified build
+        run: npx vsce package --no-dependencies --out rockstar-${{ steps.version.outputs.version }}.vsix
+      - name: Upload .vsix
+        if: steps.check.outputs.skip != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: vscode-rockstar-${{ steps.version.outputs.version }}
+          path: vscode-rockstar/rockstar-${{ steps.version.outputs.version }}.vsix
+      - name: Publish to the VS Code Marketplace
+        if: steps.check.outputs.skip != 'true'
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx vsce publish --no-dependencies --packagePath rockstar-${{ steps.version.outputs.version }}.vsix

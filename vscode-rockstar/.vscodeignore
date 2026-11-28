@@ -1,0 +1,8 @@
+**
+!dist/extension.js
+!syntaxes/**
+!language-configuration.json
+!package.json
+!README.md
+!LICENSE
+!rockstar-icon-transparent-background.png

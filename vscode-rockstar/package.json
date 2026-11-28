@@ -1,0 +1,107 @@
+{
+  "name": "rockstar",
+  "displayName": "Rockstar",
+  "description": "Syntax highlighting for the Rockstar programming language, driven by the Rockstar 2 grammar",
+  "version": "2.0.37",
+  "publisher": "RockstarLang",
+  "icon": "rockstar-icon-transparent-background.png",
+  "license": "MIT",
+  "homepage": "https://codewithrockstar.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RockstarLang/rockstar.git",
+    "directory": "vscode-rockstar"
+  },
+  "bugs": "https://github.com/RockstarLang/rockstar/issues",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "rockstar",
+        "aliases": [
+          "Rockstar",
+          "rockstar"
+        ],
+        "extensions": [
+          ".rock",
+          ".rockstar"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "rockstar",
+        "scopeName": "source.rockstar",
+        "path": "./syntaxes/rockstar.tmLanguage.json"
+      }
+    ],
+    "semanticTokenTypes": [
+      {
+        "id": "constant",
+        "description": "A built-in constant: true, false, null, mysterious, empty"
+      }
+    ],
+    "semanticTokenModifiers": [
+      {
+        "id": "poetic",
+        "description": "A poetic literal (poetic number or poetic string)"
+      },
+      {
+        "id": "controlFlow",
+        "description": "A control flow keyword"
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "rockstar",
+        "scopes": {
+          "constant": [
+            "constant.language.rockstar"
+          ],
+          "number.poetic": [
+            "constant.numeric.poetic.rockstar"
+          ],
+          "string.poetic": [
+            "string.unquoted.poetic.rockstar"
+          ],
+          "keyword.controlFlow": [
+            "keyword.control.rockstar"
+          ],
+          "variable.defaultLibrary": [
+            "variable.language.rockstar"
+          ]
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "[rockstar]": {
+        "editor.semanticHighlighting.enabled": true
+      }
+    }
+  },
+  "scripts": {
+    "prebuild": "npm --prefix ../codemirror-lang-rockstar run build-grammar",
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test \"test/**/*.test.mjs\"",
+    "vscode:prepublish": "npm run build -- --minify",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@lezer/common": "^1.2.0",
+    "@lezer/highlight": "^1.2.0",
+    "@lezer/lr": "^1.4.2",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.5.4"
+  }
+}

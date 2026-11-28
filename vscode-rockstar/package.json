@@ -1,6 +1,6 @@
 {
-  "name": "rockstar",
-  "displayName": "Rockstar",
+  "name": "rockstar-syntax-highlighting",
+  "displayName": "Rockstar Syntax Highlighting",
   "description": "Syntax highlighting for the Rockstar programming language, driven by the Rockstar 2 grammar",
   "version": "2.0.37",
   "publisher": "RockstarLang",

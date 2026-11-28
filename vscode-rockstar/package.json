@@ -100,7 +100,7 @@
     "@lezer/lr": "^1.4.2",
     "@types/node": "^20.0.0",
     "@types/vscode": "~1.90.0",
-    "@vscode/vsce": "^3.2.0",
+    "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.24.0",
     "typescript": "^5.5.4"
   }

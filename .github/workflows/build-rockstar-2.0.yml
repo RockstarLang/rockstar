@@ -26,10 +26,12 @@ jobs:
       - name: Set up .NET 10 SDK
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: '10.x'
+          global-json-file: global.json
       - name: Install .NET WASM workloads
-        working-directory: ./Starship
-        run: dotnet workload install wasm-tools
+        # global.json pins the SDK to 10.0.x, so this installs the net10 WASM tools
+        run: |
+          dotnet --version
+          dotnet workload install wasm-tools
       # - name: Get Next Version
       #   id: semver
       #   uses: ietf-tools/semver-action@v1

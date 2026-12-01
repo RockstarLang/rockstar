@@ -96,7 +96,7 @@ const RULE_TERMS = [
 	["plus", T.Plus], ["using", T.Using], ["with", T.With],
 	["around", T.Around], ["as", T.As], ["as_great", T.AsGreat], ["at", T.At],
 	["back", T.Back], ["be", T.Be], ["break", T.Break], ["build", T.Build],
-	["call", T.Call], ["cast", T.Cast], ["continue", T.Continue], ["debug", T.Debug],
+	["call", T.Call], ["cast", T.Cast], ["continue", T.Continue], ["debug", T.Debug], ["delete", T.Delete],
 	["down", T.Down], ["empty", T.Empty], ["every", T.Every], ["exit", T.Exit],
 	["exactly", T.Exactly], ["false", T.False], ["for", T.For], ["holds", T.Holds],
 	["if", T.If], ["is", T.Is], ["isnt", T.Isnt], ["join", T.Join], ["knock", T.Knock],
@@ -123,7 +123,7 @@ for (const [rule, term] of RULE_TERMS) {
 const STATEMENT_KEYWORDS = new Set([
 	"print", "put", "listen", "return", "break", "continue", "let", "if", "while",
 	"until", "for", "push", "build", "knock", "split", "cast", "join", "turn",
-	"exit", "call", "debug", "write", "else", "end"
+	"exit", "call", "debug", "write", "delete", "else", "end"
 ].flatMap(r => KW[r]));
 
 // ------------------------------------------------------------------- the lexer
@@ -379,6 +379,13 @@ function tokenizeWord(input, stack) {
 
 	const candidates = CANDIDATES.get(lower) ?? [];
 	let shiftable = candidates.filter(can);
+
+	// deletion = delete _ assignable: the delete words aren't reserved, so
+	// "Remove is 5" assigns to a variable called "remove". Only treat the word
+	// as delete if a variable follows it.
+	if (shiftable.includes(T.Delete) && !(next && readVariable(input, next, nextWord(input, next.end)))) {
+		shiftable = shiftable.filter(term => term != T.Delete);
+	}
 
 	// "with" can be addition or "using" in push and mutation statements. The
 	// PEG tries the "... into target" form first, so it's addition if there's

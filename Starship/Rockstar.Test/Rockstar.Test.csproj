@@ -534,6 +534,9 @@
     <None Update="programs\examples\09-arrays\roll.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="programs\examples\09-arrays\remove.rock">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="programs\examples\09-arrays\the-scorpions.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

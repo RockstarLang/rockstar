@@ -83,6 +83,25 @@ public class RockstarEnvironment(IRockstarIO io) {
 		};
 	}
 
+	private Result Delete(Delete delete) {
+		var target = QualifyPronoun(delete.Variable);
+		var store = FindStore(target);
+		var indexes = delete.Variable.Indexes.Select(Eval).ToList();
+		var removed = store.DeleteLocal(target, indexes);
+		if (delete.Variable.ShouldUpdatePronounWhenAssigned) UpdatePronounSubject(target);
+		return new(removed);
+	}
+
+	private Value DeleteLocal(Variable variable, IList<Value> indexes) {
+		if (!indexes.Any()) return variables.Remove(variable.Key, out var removed) ? removed : Mysterious.Instance;
+		if (!variables.TryGetValue(variable.Key, out var value)) return Mysterious.Instance;
+		return value.AtIndex(indexes.SkipLast(1)) switch {
+			Arräy array => array.Remove(indexes.Last()),
+			Mysterious => Mysterious.Instance,
+			{ } v => throw new($"Can't remove an element from {variable.Name} because it has type {v.GetType().Name}")
+		};
+	}
+
 	public Result Execute(Program program)
 		=> program.Blocks.Aggregate(Result.Unknown, (_, block) => Execute(block));
 
@@ -117,6 +136,7 @@ public class RockstarEnvironment(IRockstarIO io) {
 		Rounding r => Rounding(r),
 		Listen listen => Listen(listen),
 		Crement crement => Crement(crement),
+		Delete delete => Delete(delete),
 		Dump _ => Dump(),
 		Debug debug => Debug(debug),
 		ExpressionStatement e => ExpressionStatement(e),

@@ -46,6 +46,7 @@ statement[@isGroup=Statement] {
 	| Conditional
 	| Declaration
 	| Assignment
+	| Deletion
 	| Enlistment
 	| Crement
 	| Mutation
@@ -107,6 +108,8 @@ Assignment {
 		| V1PoeticNumber
 	)
 }
+
+Deletion { Delete target }
 
 Enlistment {
 	Push expression Into target
@@ -225,7 +228,7 @@ equalOp {
 	PoeticString, PoeticDigit, PoeticDecimal, V1Decimal, PoeticNoise, Wildcard,
 	SimpleVariable, CommonVariable, ProperVariable, Pronoun, Arguments,
 	Above, And, Around, As, AsGreat, AsSmall, At, Back, Be, Break, Build,
-	Call, Cast, Continue, Debug, DividedBy, Down, Else, Empty, Every, Exit,
+	Call, Cast, Continue, Debug, Delete, DividedBy, Down, Else, Empty, Every, Exit,
 	Exactly, False, For, Holds, If, In, Into, Is, Isnt, Join, Knock, Less,
 	Let, Like, Listen, Minus, More, Mysterious, Non, Nor, Not, Now, Null, Of,
 	Or, Plus, Pop, Print, Push, Put, Return, Roll, Says, Split, Takes, Taking,

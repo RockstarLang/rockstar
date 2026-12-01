@@ -117,6 +117,16 @@ Rockstar also supports a special `roll x into y` syntax for removing the first
 
 {% rockstar_include roll-into.rock %}
 
+#### Removing elements from an array
+
+The `remove` keyword (aliases `delete`, `forget` and `destroy`) removes things from arrays, and can also be used to remove variables entirely.
+
+* `remove x at <key>` will remove the element with that key from an associative array entirely.
+* `remove x at <index>` will set the element at that numeric index to `mysterious`. Other elements aren't moved, so their indexes stay the same.
+* `remove x` will remove the variable `x`, so it's `mysterious` as though it had never been assigned.
+
+{% rockstar_include remove.rock %}
+
 ## Array Arithmetic
 
 As with strings, Rockstar tries hard to return *something* in every scenario, just in case one day somebody out there finds it useful.

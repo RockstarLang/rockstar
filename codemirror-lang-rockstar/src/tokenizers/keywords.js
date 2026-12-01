@@ -19,6 +19,7 @@ export const KW = {
 	cast: ['cast', 'burn'],
 	continue: ['continue', 'take'],
 	debug: ['debug'],
+	delete: ['delete', 'remove', 'forget', 'destroy'],
 	divided_by: ['between', 'over'], // plus the two-word form "divided by"
 	down: ['down'],
 	else: ['else', 'otherwise'],

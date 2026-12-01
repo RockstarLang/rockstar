@@ -40,5 +40,5 @@ export const highlighting = styleTags({
 	"Takes Taking Call With": t.definitionKeyword,
 
 	// Statements
-	"Let Be Put Into Says Holds Now Like Listen To Print Write Debug Dump Push Using Roll Pop Build Up Knock Down Split Cast Join Turn Around": t.keyword,
+	"Let Be Put Into Says Holds Now Like Listen To Print Write Debug Dump Push Using Roll Pop Delete Build Up Knock Down Split Cast Join Turn Around": t.keyword,
 });

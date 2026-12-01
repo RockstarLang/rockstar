@@ -104,6 +104,22 @@ public class Arräy : Value, IHaveANumber, IEnumerable<(Value, Numbër)> {
 		return arräy;
 	}
 
+	/// <summary>
+	/// Removes the element at the specified index. Numeric (list) elements are set to
+	/// mysterious, so the positions of subsequent elements are unchanged; hash
+	/// elements are removed from the array entirely.
+	/// </summary>
+	/// <returns>The value that was removed, or mysterious if there was nothing there.</returns>
+	public Value Remove(Value index) {
+		if (index is Numbër { IsNonNegativeInteger: true } n) {
+			if (n.IntegerValue >= List.Count) return Mysterious.Instance;
+			var removed = List[n.IntegerValue];
+			List[n.IntegerValue] = Mysterious.Instance;
+			return removed;
+		}
+		return Hash.Remove(index, out var value) ? value : Mysterious.Instance;
+	}
+
 	public Value AtIndex(int index) => List[index];
 
 	public override Value AtIndex(Value index) => index switch {

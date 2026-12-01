@@ -53,6 +53,16 @@ test("control flow keywords", () => {
 	assert.equal(kindOf(src, "Else"), "keyword.controlFlow")
 })
 
+test("delete keywords", () => {
+	for (const keyword of ["Delete", "Remove", "Forget", "Destroy"]) {
+		const src = `${keyword} Rush at "drums"\n`
+		assert.equal(kindOf(src, keyword), "keyword")
+		assert.equal(kindOf(src, "Rush"), "variable")
+	}
+	// ...but they aren't reserved, so they can still be variables
+	assert.equal(kindOf("Remove is 5\n", "Remove"), "variable")
+})
+
 test("multi-line block comments are split per line", () => {
 	const src = "(one\r\ntwo)\r\nShout 1\r\n"
 	const toks = computeTokens(src).filter(t => tokenTypes[t.type] === "comment")

@@ -128,6 +128,29 @@ describe("statements", () => {
 	test("break wildcard", () => {
 		expect(tokens("break it down")).toEqual([["Break", "break"], ["Wildcard", "it down"]]);
 	});
+
+	test.each(["delete", "remove", "forget", "destroy", "Remove", "FORGET"])("%p deletes a variable", keyword => {
+		expect(tree(`${keyword} my heart`)).toBe("Program(Deletion(Delete,Lookup(CommonVariable)))");
+	});
+
+	test("delete an indexed element", () => {
+		expect(tree("remove Rush at \"drums\"")).toBe("Program(Deletion(Delete,Lookup(SimpleVariable,Index(At,String))))");
+		expect(tree("forget the band at 1 at x")).toBe("Program(Deletion(Delete,Lookup(CommonVariable,Index(At,Number),Index(At,Lookup(SimpleVariable)))))");
+		expect(tree("destroy it")).toBe("Program(Deletion(Delete,Lookup(Pronoun)))");
+	});
+
+	test("delete inside a one-line block", () => {
+		expect(errors("If x, remove x, yeah")).toEqual([]);
+	});
+
+	// The delete words aren't reserved, so they can still be variable names.
+	test.each([
+		["Remove is 5", "Program(Assignment(Lookup(SimpleVariable),Is,Number))"],
+		["Say forget", "Program(OutputStatement(Print,Lookup(SimpleVariable)))"],
+		["Destroy takes x giving x", "Program(FunctionDefinition(FunctionName(SimpleVariable),Takes,ParamList(SimpleVariable),ReturnStatement(Return,Lookup(SimpleVariable))))"],
+	])("%p uses a delete word as a variable", (source, expected) => {
+		expect(tree(source)).toBe(expected);
+	});
 });
 
 describe("blocks", () => {

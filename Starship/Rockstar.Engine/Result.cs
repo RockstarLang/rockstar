@@ -7,18 +7,37 @@ namespace Rockstar.Engine;
 public class Parser {
 	private readonly PegParser pegParser = new();
 
+	private static readonly string[] genericErrors = ["could not parse statement", "Failed to parse"];
+
 	public Program Parse(string source) {
 		try {
 			return pegParser.Parse(source);
-		} catch (FormatException ex) {
-			if (ex.Data["cursor"] is Cursor cursor) throw new ParserException(cursor, ex);
-			throw;
+		} catch (FormatException ex) when (ex.Data["cursor"] is Cursor cursor) {
+			if (genericErrors.Any(e => ex.Message.StartsWith(e))) {
+				// Generic failure: re-parse with a tracer to find where parsing really broke down.
+				var tracer = new FurthestFailureTracer();
+				try {
+					new PegParser { Tracer = tracer }.Parse(source);
+				} catch (FormatException) {
+					// expected
+				}
+				if (tracer.Furthest is { } furthest && furthest.Location > cursor.Location)
+					throw new ParserException(furthest, ex.Message, tracer.Expected);
+			}
+			throw new ParserException(cursor, ex);
 		}
 	}
 }
 
 public class ParserException : Exception {
 	public ParserException(Cursor cursor, FormatException ex) : base(cursor.FormatError(ex), ex) {
+		this.Line = cursor.Line;
+		this.Column = cursor.Column;
+		this.Token = cursor.ErrorToken() ?? "";
+	}
+
+	public ParserException(Cursor cursor, string message, IEnumerable<string> expected)
+		: base(cursor.FormatError(message, expected)) {
 		this.Line = cursor.Line;
 		this.Column = cursor.Column;
 		this.Token = cursor.ErrorToken() ?? "";

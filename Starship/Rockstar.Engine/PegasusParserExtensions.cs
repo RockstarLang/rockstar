@@ -18,7 +18,13 @@ public static class PegasusParserExtensions {
 	}
 
 	public static string FormatError(this Cursor cursor, FormatException ex)
-		=> (cursor.ErrorToken() == null ? "Error" : $"Unexpected '{cursor.ErrorToken()}'")
+		=> cursor.FormatError(ex.Message);
+
+	public static string FormatError(this Cursor cursor, string message, IEnumerable<string>? expected = null) {
+		var expectedList = expected?.ToList() ?? [];
+		return (String.IsNullOrEmpty(cursor.ErrorToken()) ? "Error" : $"Unexpected '{cursor.ErrorToken()}'")
 			+ $" at line {cursor.Line} col {cursor.Column}"
-			+ ": " + ex.Message;
+			+ ": " + message
+			+ (expectedList.Count > 0 ? $" (expected one of: {String.Join(", ", expectedList)})" : "");
+	}
 }

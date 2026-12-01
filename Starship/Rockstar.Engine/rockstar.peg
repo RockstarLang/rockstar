@@ -26,6 +26,12 @@ program <Program>
 		{ new Program(head).Concat(tail) }
 	/ EOS* EOF
 		{ new Program() }
+	/ EOS* _? &end
+		#error{ "unexpected end of block: there is no open block (if/while/until/for/function) to close" }
+	/ EOS* _? &else
+		#error{ "'else' without a matching 'if'" }
+	/ EOS* _?
+		#error{ "could not parse statement" }
 
 block <Block>
 	= _? head:statement EOS tail:block
@@ -46,6 +52,7 @@ statement -memoize
 	/ conditional
 	/ declaration
 	/ assignment
+	/ deletion
 	/ enlistment
 	/ crement
 	/ mutation
@@ -53,6 +60,12 @@ statement -memoize
 	/ exit_statement
 	/ ninja_string
 	/ !EOB e:expression &(EOS / EOF) { new ExpressionStatement(e) }
+
+// Uses assignable (not assignable_or_error) so that existing programs
+// using delete/remove/forget/destroy as variable names still parse.
+deletion <Statement>
+	= delete _ v:assignable
+		{ new Delete(v) }
 
 enlistment <Statement>
 	= push _ e:expression_or_error _ into _ v:assignable_or_error
@@ -593,6 +606,7 @@ call = 'call' !letter
 cast = 'cast' !letter / 'burn' !letter
 continue = 'continue' !letter / 'take' !letter
 debug = 'debug' !letter
+delete = 'delete' !letter / 'remove' !letter / 'forget' !letter / 'destroy' !letter
 dump = '@dump'
 divided_by = 'divided' _ 'by' !letter / 'between' !letter / over
 down = 'down' !letter

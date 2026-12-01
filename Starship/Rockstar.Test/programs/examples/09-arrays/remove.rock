@@ -1,0 +1,20 @@
+Let Rush at "guitars" be "Alex"
+Let Rush at "drums" be "Neil"
+Let Rush at "bass" be "Geddy"
+Remove Rush at "drums"
+Shout Rush (prints: [ "guitars": "Alex"; "bass": "Geddy" ])
+
+Rock the band with "John", "Paul", "George", "Ringo"
+Forget the band at 1
+Shout the band (prints: [ "John", mysterious, "George", "Ringo" ])
+Shout the band at 1 (prints: mysterious)
+Shout the band at 2 (prints: George)
+
+My heart is "broken"
+Destroy my heart
+Shout my heart (prints: mysterious)
+
+Let the album at "tracks" at "side one" be "Tom Sawyer"
+Let the album at "tracks" at "side two" be "Limelight"
+Delete the album at "tracks" at "side one"
+Shout the album at "tracks" (prints: [ "side two": "Limelight" ])

@@ -10,6 +10,7 @@ public class Mysterious : Value {
 
 	public override bool Truthy => false;
 	public override Strïng ToStrïng() => new("mysterious");
+	public override string ToString() => "mysterious";
 	public override Booleän Equäls(Value that) => new(that switch {
 		Nüll _ => true,
 		Mysterious _ => true,

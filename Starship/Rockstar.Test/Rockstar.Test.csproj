@@ -339,6 +339,12 @@
     <None Update="programs\examples\07-flow-control\exit.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="programs\examples\07-flow-control\for-each-in-loops.rock">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="programs\examples\07-flow-control\for-of-loops.rock">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="programs\examples\07-flow-control\if-else-oneliners.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

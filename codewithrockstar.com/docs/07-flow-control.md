@@ -90,6 +90,19 @@ You can also close as many blocks as you need to by using Rockstar's `oooh` keyw
 Use `for <variable> in <expression>` to loop through all the characters in a string, or all the integers up to a limit.
 
 {% rockstar_include for-in-loops.rock %}
+
+### For-of loops
+
+Use `for <variable> of <expression>` to loop through every key in an associative array. Keys whose value is `null` or `mysterious` are skipped. Use `for <key> and <value> of <expression>` if you need the values as well:
+
+{% rockstar_include for-of-loops.rock %}
+
+Once in a while, Rockstar's gotta get a bit weird because English is weird.
+
+We don't say "for every star in the sky, whisper star", we say "for every star in the sky, whisper *the* star", and so in Rockstar, if you loop using the `for each element in collection` or `for every element in collection`, the loop iteration variable won't be called `element`, it will be called `the element`
+
+{% rockstar_include for-each-in-loops.rock %}
+
 ### Loops: While and Until
 
 Conditional loops are denoted by the `while` and `until` keywords.

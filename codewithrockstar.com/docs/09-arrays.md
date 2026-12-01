@@ -52,7 +52,7 @@ To loop over the *list* elements of an array, use `for <value> in <array>` If yo
 
 {% rockstar_include for-in-arrays.rock %}
 
-To loop over the *hash* elements of an array, use `for <value> of <array>` - this will call the loop once for each element in the hash, setting *value* to the value of that element. If you need the element keys as well, use `for <value> and <key> of <array>`:
+To loop over the *hash* elements of an array, use `for <key> of <array>` - this will call the loop once for each element in the hash, setting *key* to the key of that element. Elements whose value is `null` or `mysterious` are skipped. If you need the element values as well, use `for <key> and <value> of <array>`:
 
 {% rockstar_include for-of.rock %}
 

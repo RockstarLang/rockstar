@@ -2,7 +2,7 @@ Hash at "a" is 1
 Hash at "b" is true
 Hash at false is "nope"
 
-For value and key of hash
+For key and value of hash
 Write key with ":" with value with " "
 End
 (writes: a:1 b:true false:nope )
@@ -12,7 +12,7 @@ Vixen at "guitar" is "Jan"
 Vixen at "bass" is "Share"
 Vixen at "drums" is "Roxy"
 
-For every member and role of Vixen
+For every role and member of Vixen
 Shout the member with " (" with the role with ")"
 Yeah
 
@@ -21,3 +21,16 @@ Janet (vocals)
 Jan (guitar)
 Share (bass)
 Roxy (drums))
+
+The band at "singer" is "Joan"
+The band at "drummer" is nothing
+The band at "bassist" is mysterious
+The band at "guitarist" is "Lita"
+
+For every position of the band
+Shout the position
+Yeah
+
+(prints:
+singer
+guitarist)

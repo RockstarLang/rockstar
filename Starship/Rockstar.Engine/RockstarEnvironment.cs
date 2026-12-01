@@ -341,9 +341,10 @@ public class RockstarEnvironment(IRockstarIO io) {
 		var result = Result.Unknown;
 		if (Eval(loop.Expression) is not Arräy array)
 			throw new("Can't use for-of loops on something that is not an array");
-		foreach (var pair in array.Hash) {
-			this.SetVariable(loop.Value, pair.Value, Scope.Local);
-			if (loop.Index != null) this.SetVariable(loop.Index, pair.Key, Scope.Local);
+		foreach (var pair in array.Hash.ToList()) {
+			if (pair.Value is Nüll or Mysterious) continue;
+			this.SetVariable(loop.Value, pair.Key, Scope.Local);
+			if (loop.Index != null) this.SetVariable(loop.Index, pair.Value, Scope.Local);
 			result = this.Execute(loop.Body);
 			switch (result.WhatToDo) {
 				case WhatToDo.Skip: continue;

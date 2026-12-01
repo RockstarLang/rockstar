@@ -1,0 +1,6 @@
+The list at "a" is "alpha"
+The list at "b" is "beta"
+For every key of the list
+Write the key with "!"
+end
+(writes: a!b!)

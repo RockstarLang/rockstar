@@ -15,6 +15,7 @@ export const KW = {
 	be: ['be'],
 	break: ['break'],
 	build: ['build'],
+	build_alias: ['raise', 'grow'], // not reserved: see rockstar-lexer.js
 	call: ['call'],
 	cast: ['cast', 'burn'],
 	continue: ['continue', 'take'],
@@ -39,6 +40,7 @@ export const KW = {
 	isnt: ["isnt", "isn't", 'aint', "ain't", "wasn't", "wasnt", "aren't", "arent", "weren't", "werent"],
 	join: ['join', 'unite', 'gather'],
 	knock: ['knock'],
+	knock_alias: ['lower', 'tear'], // not reserved: see rockstar-lexer.js
 	less: ['less', 'lower', 'smaller', 'weaker'],
 	let: ['let'],
 	like: ['like', 'so'],

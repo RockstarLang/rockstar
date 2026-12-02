@@ -282,6 +282,9 @@
     <None Update="programs\examples\04-arithmetic\compound-expressions.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="programs\examples\04-arithmetic\increment-and-decrement.rock">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="programs\examples\06-expressions\expression-lists.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

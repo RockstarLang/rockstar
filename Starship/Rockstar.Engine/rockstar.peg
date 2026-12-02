@@ -418,11 +418,18 @@ indexes <IEnumerable<Expression>>
 		{ new List<Expression> { head } }
 
 
+// 'up' / 'down' are optional: 'build x' increments once, 'build x up, up' twice.
+// The aliases (raise, grow, lower, tear) use assignable (not assignable_or_error)
+// so that existing programs using those words as variable names still parse.
 crement <Crement>
-	= build _ v:assignable_or_error t:((_? ',')? _? up)+
-		{ new Crement(v, t.Count) }
-	/ knock _ v:assignable_or_error t:((_? ',')? _? down)+
-		{ new Crement(v, -t.Count) }
+	= build _ v:assignable_or_error t:((_? ',')? _? up)*
+		{ new Crement(v, Math.Max(1, t.Count)) }
+	/ build_alias _ v:assignable t:((_? ',')? _? up)*
+		{ new Crement(v, Math.Max(1, t.Count)) }
+	/ knock _ v:assignable_or_error t:((_? ',')? _? down)*
+		{ new Crement(v, -Math.Max(1, t.Count)) }
+	/ knock_alias _ v:assignable t:((_? ',')? _? down)*
+		{ new Crement(v, -Math.Max(1, t.Count)) }
 
 mutator <Operator>
 	= split
@@ -602,6 +609,7 @@ back = 'back' !letter
 be = 'be' !letter
 break = 'break' !letter
 build = 'build' !letter
+build_alias = 'raise' !letter / 'grow' !letter
 call = 'call' !letter
 cast = 'cast' !letter / 'burn' !letter
 continue = 'continue' !letter / 'take' !letter
@@ -627,6 +635,7 @@ is = 'is' !letter / 'was' !letter / 'are' !letter / 'were' !letter / 'am' !lette
 isnt = "isnt" !letter / "isn't" !letter / 'aint' !letter / "ain't" !letter / "wasn't" !letter / "wasnt" !letter / "aren't" !letter / "arent" !letter / "weren't" !letter / "werent" !letter
 join = 'join' !letter / 'unite' !letter / 'gather' !letter
 knock = 'knock' !letter
+knock_alias = 'lower' !letter / 'tear' !letter
 less = 'less' !letter / 'lower'	 / 'smaller' !letter / 'weaker' !letter
 let = 'let' !letter
 like = 'like' !letter / 'so' !letter

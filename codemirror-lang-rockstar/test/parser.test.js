@@ -118,6 +118,32 @@ describe("statements", () => {
 		expect(tree("build the array at 0 up")).toBe("Program(Crement(Build,Lookup(CommonVariable,Index(At,Number)),Up))");
 	});
 
+	test.each([
+		["build x", "Program(Crement(Build,Lookup(SimpleVariable)))"],
+		["knock x", "Program(Crement(Knock,Lookup(SimpleVariable)))"],
+		["raise x", "Program(Crement(Build,Lookup(SimpleVariable)))"],
+		["Grow my heart up, up", "Program(Crement(Build,Lookup(CommonVariable),Up,Comma,Up))"],
+		["lower x", "Program(Crement(Knock,Lookup(SimpleVariable)))"],
+		["tear x down", "Program(Crement(Knock,Lookup(SimpleVariable),Down))"],
+		["Tear the array at 0", "Program(Crement(Knock,Lookup(CommonVariable,Index(At,Number))))"],
+	])("%p is a crement with optional up/down", (source, expected) => {
+		expect(errors(source)).toEqual([]);
+		expect(tree(source)).toBe(expected);
+	});
+
+	test("crement aliases inside a one-line block", () => {
+		expect(errors("If x, raise x, yeah")).toEqual([]);
+	});
+
+	// raise, grow and tear aren't reserved, so they can still be variable names.
+	test.each([
+		["Raise is 5", "Program(Assignment(Lookup(SimpleVariable),Is,Number))"],
+		["Say grow", "Program(OutputStatement(Print,Lookup(SimpleVariable)))"],
+		["Tear is with 1", "Program(Assignment(Lookup(SimpleVariable),Is,Plus,Number))"],
+	])("%p uses a crement alias as a variable", (source, expected) => {
+		expect(tree(source)).toBe(expected);
+	});
+
 	test("function definition", () => {
 		const source = "Midnight takes your heart and your soul\nGive back your heart, yeah\n";
 		expect(errors(source)).toEqual([]);

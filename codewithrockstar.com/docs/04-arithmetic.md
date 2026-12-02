@@ -63,3 +63,11 @@ Languages like C support shorthand expressions like `x++`, `x += 2`, and so on.
 The equivalent in Rockstar looks like this:
 
 {% rockstar_include compound-expressions.rock %}
+
+### Increment and Decrement
+
+To increment a variable, `build` it `up`. To decrement it, `knock` it `down`. Repeat `up` or `down` to change the value by more than one; the repetitions can be separated by commas. The `up` and `down` are optional, so `build x` and `knock x` change the value by one.
+
+`raise` and `grow` are aliases for `build`; `lower` and `tear` are aliases for `knock`.
+
+{% rockstar_include increment-and-decrement.rock %}

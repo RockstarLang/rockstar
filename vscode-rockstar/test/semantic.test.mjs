@@ -63,6 +63,20 @@ test("delete keywords", () => {
 	assert.equal(kindOf("Remove is 5\n", "Remove"), "variable")
 })
 
+test("increment and decrement aliases, with optional up/down", () => {
+	for (const keyword of ["Build", "Knock", "Raise", "Grow", "Lower", "Tear"]) {
+		const src = `${keyword} Rush\n`
+		assert.equal(kindOf(src, keyword), "keyword")
+		assert.equal(kindOf(src, "Rush"), "variable")
+	}
+	const src = "Tear my heart down\n"
+	assert.equal(kindOf(src, "Tear"), "keyword")
+	assert.equal(kindOf(src, "down"), "keyword")
+	// raise, grow and tear aren't reserved, so they can still be variables
+	assert.equal(kindOf("Raise is 5\n", "Raise"), "variable")
+	assert.equal(kindOf("Shout grow\n", "grow"), "variable")
+})
+
 test("increment and decrement array elements", () => {
 	const src = "Build the counts at 0 up, up\nKnock Rush at \"drums\" down\n"
 	assert.equal(kindOf(src, "Build"), "keyword")

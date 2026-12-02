@@ -95,11 +95,11 @@ const RULE_TERMS = [
 	["and", T.And],
 	["plus", T.Plus], ["using", T.Using], ["with", T.With],
 	["around", T.Around], ["as", T.As], ["as_great", T.AsGreat], ["at", T.At],
-	["back", T.Back], ["be", T.Be], ["break", T.Break], ["build", T.Build],
+	["back", T.Back], ["be", T.Be], ["break", T.Break], ["build", T.Build], ["build_alias", T.Build],
 	["call", T.Call], ["cast", T.Cast], ["continue", T.Continue], ["debug", T.Debug], ["delete", T.Delete],
 	["down", T.Down], ["empty", T.Empty], ["every", T.Every], ["exit", T.Exit],
 	["exactly", T.Exactly], ["false", T.False], ["for", T.For], ["holds", T.Holds],
-	["if", T.If], ["is", T.Is], ["isnt", T.Isnt], ["join", T.Join], ["knock", T.Knock],
+	["if", T.If], ["is", T.Is], ["isnt", T.Isnt], ["join", T.Join], ["knock", T.Knock], ["knock_alias", T.Knock],
 	["let", T.Let], ["like", T.Like], ["listen", T.Listen], ["minus", T.Minus],
 	["more", T.More], ["mysterious", T.Mysterious], ["non", T.Non], ["nor", T.Nor],
 	["not", T.Not], ["now", T.Now], ["null", T.Null], ["or", T.Or], ["pop", T.Pop],
@@ -122,7 +122,7 @@ for (const [rule, term] of RULE_TERMS) {
 // a list separator comma from a comma that starts a block ("If x, say y").
 const STATEMENT_KEYWORDS = new Set([
 	"print", "put", "listen", "return", "break", "continue", "let", "if", "while",
-	"until", "for", "push", "build", "knock", "split", "cast", "join", "turn",
+	"until", "for", "push", "build", "build_alias", "knock", "knock_alias", "split", "cast", "join", "turn",
 	"exit", "call", "debug", "write", "delete", "else", "end"
 ].flatMap(r => KW[r]));
 
@@ -385,6 +385,12 @@ function tokenizeWord(input, stack) {
 	// as delete if a variable follows it.
 	if (shiftable.includes(T.Delete) && !(next && readVariable(input, next, nextWord(input, next.end)))) {
 		shiftable = shiftable.filter(term => term != T.Delete);
+	}
+	// Likewise the build/knock aliases (raise, grow, lower, tear) aren't
+	// reserved, so they're only crement keywords if a variable follows.
+	if ((is("build_alias", lower) || is("knock_alias", lower))
+		&& !(next && readVariable(input, next, nextWord(input, next.end)))) {
+		shiftable = shiftable.filter(term => term != T.Build && term != T.Knock);
 	}
 
 	// "with" can be addition or "using" in push and mutation statements. The

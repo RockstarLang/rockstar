@@ -8,7 +8,7 @@ public class Nüll : Value, IHaveANumber {
 	public override string ToString() => "null";
 
 	public override Booleän Equäls(Value that) => new(that switch {
-		Arräy array => array.Lëngth == Numbër.Zero,
+		Arräy array => array.IsEmpty,
 		IHaveANumber n => n.Value == 0,
 		Strïng s => s.IsEmpty,
 		_ => false

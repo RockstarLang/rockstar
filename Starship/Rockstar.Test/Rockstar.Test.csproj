@@ -522,6 +522,9 @@
     <None Update="programs\examples\09-arrays\pop-and-roll.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="programs\examples\09-arrays\empty-hash-is-nothing.rock">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="programs\examples\09-arrays\for-in-arrays.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

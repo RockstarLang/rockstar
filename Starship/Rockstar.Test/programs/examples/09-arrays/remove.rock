@@ -9,6 +9,13 @@ Forget the band at 1
 Shout the band (prints: [ "John", mysterious, "George", "Ringo" ])
 Shout the band at 1 (prints: mysterious)
 Shout the band at 2 (prints: George)
+Forget the band at 3
+Shout the band (prints: [ "John", mysterious, "George" ])
+Forget the band at 2
+Shout the band (prints: [ "John" ])
+Shout the band + 0 (prints: 1)
+Forget the band at 0
+Shout the band is nothing (prints: true)
 
 My heart is "broken"
 Destroy my heart

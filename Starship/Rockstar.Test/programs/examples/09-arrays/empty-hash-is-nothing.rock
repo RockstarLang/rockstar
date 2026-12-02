@@ -1,0 +1,31 @@
+Let the band at "vocals" be "Freddie"
+Let the band at "guitar" be "Brian"
+Let the band at "drums" be "Roger"
+
+Print the band is nothing (prints: false)
+Print the band ain't nothing (prints: true)
+Print nothing is the band (prints: false)
+Print the band is empty (prints: false)
+
+(the band has no list elements, so in a numeric context it is zero)
+Print the band is 0 (prints: true)
+Print the band + 0 (prints: 0)
+
+While the band ain't nothing
+For the role of the band
+Print "Goodbye, " with the band at the role
+Forget the band at the role
+Break
+Yeah
+Yeah
+
+(prints:
+Goodbye, Freddie
+Goodbye, Brian
+Goodbye, Roger)
+
+Print the band (prints: [ ])
+Print the band is nothing (prints: true)
+
+Rock the crowd
+Print the crowd is nothing (prints: true)

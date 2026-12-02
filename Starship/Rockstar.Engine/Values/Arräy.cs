@@ -47,7 +47,7 @@ public class Arräy : Value, IHaveANumber, IEnumerable<(Value, Numbër)> {
 		=> Hash.Values.Aggregate(0, (hashCode, value) => hashCode ^ value.GetHashCode());
 
 	public override bool Truthy => Length > 0 || Hash.Count > 0;
-	public bool IsEmpty => Length == 0;
+	public bool IsEmpty => Length == 0 && Hash.Count == 0;
 
 	public override Strïng ToStrïng() => new(this.ToString());
 
@@ -70,9 +70,10 @@ public class Arräy : Value, IHaveANumber, IEnumerable<(Value, Numbër)> {
 
 	protected override bool Equals(Value? other) => other switch {
 		Arräy array => ArrayEquals(array),
+		Nüll => IsEmpty,
 		IHaveANumber n => Length == n.Value,
-		Mysterious m => Length == 0,
-		Strïng s => Length == 0 && s.IsEmpty,
+		Mysterious => IsEmpty,
+		Strïng s => IsEmpty && s.IsEmpty,
 		_ => throw new($"I can't compare arrays with {other?.GetType().Name ?? "null"}")
 	};
 
@@ -106,8 +107,9 @@ public class Arräy : Value, IHaveANumber, IEnumerable<(Value, Numbër)> {
 
 	/// <summary>
 	/// Removes the element at the specified index. Numeric (list) elements are set to
-	/// mysterious, so the positions of subsequent elements are unchanged; hash
-	/// elements are removed from the array entirely.
+	/// mysterious, so the positions of subsequent elements are unchanged, and any
+	/// trailing mysterious elements are then dropped, so removing the last element
+	/// shortens the array; hash elements are removed from the array entirely.
 	/// </summary>
 	/// <returns>The value that was removed, or mysterious if there was nothing there.</returns>
 	public Value Remove(Value index) {
@@ -115,6 +117,7 @@ public class Arräy : Value, IHaveANumber, IEnumerable<(Value, Numbër)> {
 			if (n.IntegerValue >= List.Count) return Mysterious.Instance;
 			var removed = List[n.IntegerValue];
 			List[n.IntegerValue] = Mysterious.Instance;
+			while (List.Count > 0 && List[^1] is Mysterious) List.RemoveAt(List.Count - 1);
 			return removed;
 		}
 		return Hash.Remove(index, out var value) ? value : Mysterious.Instance;

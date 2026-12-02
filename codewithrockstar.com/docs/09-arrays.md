@@ -26,6 +26,11 @@ Returning an array in a numeric context will return the current length of the ar
 Array indexes can be of any type, and you can mix key types within the same array. The array length only considers keys whose values are non-negative integers:
 
 {% rockstar_include non-integer-keys.rock %}
+
+An array only counts as `nothing` (or `empty`) once it has no elements *and* no keys, so you can use `while <array> ain't nothing` to keep going until every key has been removed. In a numeric context, though, an array is still its length, so an array with only non-integer keys is equal to `0`:
+
+{% rockstar_include empty-hash-is-nothing.rock %}
+
 ### Nested Arrays
 
 Arrays in Rockstar are one-dimensional, but they can contain other arrays.
@@ -126,7 +131,7 @@ Rockstar also supports a special `roll x into y` syntax for removing the first
 The `remove` keyword (aliases `delete`, `forget` and `destroy`) removes things from arrays, and can also be used to remove variables entirely.
 
 * `remove x at <key>` will remove the element with that key from an associative array entirely.
-* `remove x at <index>` will set the element at that numeric index to `mysterious`. Other elements aren't moved, so their indexes stay the same.
+* `remove x at <index>` will set the element at that numeric index to `mysterious`. Other elements aren't moved, so their indexes stay the same. If that leaves `mysterious` elements at the end of the array, they're dropped, so removing the last element makes the array shorter.
 * `remove x` will remove the variable `x`, so it's `mysterious` as though it had never been assigned.
 
 {% rockstar_include remove.rock %}

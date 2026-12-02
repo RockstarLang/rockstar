@@ -64,7 +64,7 @@ test("delete keywords", () => {
 })
 
 test("increment and decrement aliases, with optional up/down", () => {
-	for (const keyword of ["Build", "Knock", "Raise", "Grow", "Lower", "Tear"]) {
+	for (const keyword of ["Build", "Knock", "Increment", "Decrement", "Raise", "Grow", "Lower", "Tear"]) {
 		const src = `${keyword} Rush\n`
 		assert.equal(kindOf(src, keyword), "keyword")
 		assert.equal(kindOf(src, "Rush"), "variable")

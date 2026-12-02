@@ -126,6 +126,10 @@ describe("statements", () => {
 		["lower x", "Program(Crement(Knock,Lookup(SimpleVariable)))"],
 		["tear x down", "Program(Crement(Knock,Lookup(SimpleVariable),Down))"],
 		["Tear the array at 0", "Program(Crement(Knock,Lookup(CommonVariable,Index(At,Number))))"],
+		["increment x", "Program(Crement(Build,Lookup(SimpleVariable)))"],
+		["Increment my heart up, up", "Program(Crement(Build,Lookup(CommonVariable),Up,Comma,Up))"],
+		["decrement x", "Program(Crement(Knock,Lookup(SimpleVariable)))"],
+		["Decrement the array at 0 down", "Program(Crement(Knock,Lookup(CommonVariable,Index(At,Number)),Down))"],
 	])("%p is a crement with optional up/down", (source, expected) => {
 		expect(errors(source)).toEqual([]);
 		expect(tree(source)).toBe(expected);

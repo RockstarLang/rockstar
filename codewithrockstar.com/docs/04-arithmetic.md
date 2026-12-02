@@ -68,6 +68,6 @@ The equivalent in Rockstar looks like this:
 
 To increment a variable, `build` it `up`. To decrement it, `knock` it `down`. Repeat `up` or `down` to change the value by more than one; the repetitions can be separated by commas. The `up` and `down` are optional, so `build x` and `knock x` change the value by one.
 
-`raise` and `grow` are aliases for `build`; `lower` and `tear` are aliases for `knock`.
+`increment`, `raise` and `grow` are aliases for `build`; `decrement`, `lower` and `tear` are aliases for `knock`. `increment` and `decrement` are reserved keywords, like `build` and `knock`, so they can't be used as variable names; `raise`, `grow`, `lower` and `tear` aren't reserved.
 
 {% rockstar_include increment-and-decrement.rock %}

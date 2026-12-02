@@ -198,16 +198,15 @@ function replaceElementWithEditor({ editorElement, content, languageSupport, the
 	});
 	extensions.push(fixedHeightEditor);
 	const onChangeHandler = EditorView.updateListener.of(viewUpdate => {
-		var source = viewUpdate.state.doc.text.join('\n');
-		if (viewUpdate.docChanged && storageKey) sessionStorage.setItem(storageKey, source);
+		if (viewUpdate.docChanged && storageKey) sessionStorage.setItem(storageKey, viewUpdate.state.doc.toString());
 		editorElement.dispatchEvent(new CustomEvent("update", { detail: viewUpdate }));
 	});
 	extensions.push(onChangeHandler);
 	let view = new EditorView({ doc: content, extensions: extensions });
 	editorElement.parentNode.insertBefore(view.dom, editorElement);
 	editorElement.style.display = "none";
-	if (storageKey) {
-		var storedSource = sessionStorage.getItem(storageKey);
+	var storedSource = storageKey ? sessionStorage.getItem(storageKey) : null;
+	if (storedSource !== null) {
 		const update = {
 			changes: {
 				from: 0,
@@ -300,6 +299,14 @@ function configureControls(preElement) {
 	return controls;
 }
 
+function persistInputValue(input, storageKey, suffix) {
+	if (!storageKey) return;
+	let key = `${storageKey}-${suffix}`;
+	let stored = sessionStorage.getItem(key);
+	if (stored !== null) input.value = stored;
+	input.addEventListener("input", () => sessionStorage.setItem(key, input.value));
+}
+
 var editorId = 1;
 document.querySelectorAll(('code.language-rockstar')).forEach((codeElement) => {
 	let preElement = codeElement.parentElement;
@@ -335,7 +342,7 @@ document.querySelectorAll(('code.language-rockstar')).forEach((codeElement) => {
 		input.id = `rockstar-stdin-${editorId}`;
 		input.className = "rockstar-stdin";
 		input.placeholder = "Does your program need input from stdin? Paste it here.";
-		// input.value = "";
+		persistInputValue(input, storageKey, "stdin");
 		inputDiv.appendChild(label);
 		inputDiv.appendChild(input);
 		addToLayout(inputDiv);
@@ -351,6 +358,7 @@ document.querySelectorAll(('code.language-rockstar')).forEach((codeElement) => {
 		input.id = `rockstar-args-${editorId}`;
 		input.className = "rockstar-args";
 		input.placeholder = "add command line arguments here";
+		persistInputValue(input, storageKey, "args");
 		argsDiv.appendChild(label);
 		argsDiv.appendChild(input);
 		addToLayout(argsDiv);

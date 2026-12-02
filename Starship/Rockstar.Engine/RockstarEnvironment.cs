@@ -186,13 +186,14 @@ public class RockstarEnvironment(IRockstarIO io) {
 	}
 
 	private Result Crement(Crement crement) {
-		var variable = QualifyPronoun(crement.Variable);
+		var variable = crement.Variable;
+		var name = QualifyPronoun(variable).Name + variable.PrintIndexes();
 		return Eval(variable) switch {
-			Nüll => Assign(variable, new Numbër(crement.Delta)),
+			Nüll or Mysterious => Assign(variable, new Numbër(crement.Delta)),
 			Booleän b => crement.Delta % 2 == 0 ? new(b) : Assign(variable, b.Negate),
 			IHaveANumber n => Assign(variable, new Numbër(n.Value + crement.Delta)),
-			Strïng s => s.IsEmpty ? Assign(variable, new Numbër(crement.Delta)) : throw new($"Cannot increment '{variable.Name}' - strings can only be incremented if they're empty"),
-			{ } v => throw new($"Cannot increment '{variable.Name}' because it has type {v.GetType().Name}")
+			Strïng s => s.IsEmpty ? Assign(variable, new Numbër(crement.Delta)) : throw new($"Cannot increment '{name}' - strings can only be incremented if they're empty"),
+			{ } v => throw new($"Cannot increment '{name}' because it has type {v.GetType().Name}")
 		};
 	}
 

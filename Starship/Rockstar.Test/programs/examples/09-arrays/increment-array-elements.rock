@@ -1,0 +1,30 @@
+Let the counts at 0 be 5
+Build the counts at 0 up
+Print the counts at 0 (prints: 6)
+
+Build the counts at 0 up, up, up
+Print the counts at 0 (prints: 9)
+
+Knock the counts at 0 down
+Print the counts at 0 (prints: 8)
+
+Let the counts at 1 be null
+Build the counts at 1 up
+Print the counts (prints: [ 8, 1 ])
+
+Build the counts at "key" up, up
+Print the counts at "key" (prints: 2)
+
+My grid at 1 at 2 is 10
+Build my grid at 1 at 2 up
+Print my grid at 1 at 2 (prints: 11)
+
+Let the scores at 0 be 41
+Build it at 0 up
+Print the scores at 0 (prints: 42)
+
+Knock the scores at 5 down
+Print the scores at 5 (prints: -1)
+
+Build the stranger up
+Print the stranger (prints: 1)

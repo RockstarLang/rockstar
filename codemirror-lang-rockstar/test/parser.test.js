@@ -96,6 +96,9 @@ describe("statements", () => {
 		["build x up", "Crement"],
 		["build x up, up up", "Crement"],
 		["knock x down, down", "Crement"],
+		["build the array at 0 up", "Crement"],
+		["knock my grid at 1 at 2 down, down", "Crement"],
+		["build it at \"key\" up", "Crement"],
 		["cut x", "Mutation"],
 		["split x into y with z", "Mutation"],
 		["cast x into y", "Mutation"],
@@ -109,6 +112,10 @@ describe("statements", () => {
 	])("%p", (source, statement) => {
 		expect(errors(source)).toEqual([]);
 		expect(tree(source)).toMatch(new RegExp(`^Program\\(${statement}\\(`));
+	});
+
+	test("indexed crement", () => {
+		expect(tree("build the array at 0 up")).toBe("Program(Crement(Build,Lookup(CommonVariable,Index(At,Number)),Up))");
 	});
 
 	test("function definition", () => {

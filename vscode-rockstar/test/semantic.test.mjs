@@ -63,6 +63,16 @@ test("delete keywords", () => {
 	assert.equal(kindOf("Remove is 5\n", "Remove"), "variable")
 })
 
+test("increment and decrement array elements", () => {
+	const src = "Build the counts at 0 up, up\nKnock Rush at \"drums\" down\n"
+	assert.equal(kindOf(src, "Build"), "keyword")
+	assert.equal(kindOf(src, "the counts"), "variable")
+	assert.equal(kindOf(src, "up"), "keyword")
+	assert.equal(kindOf(src, "Knock"), "keyword")
+	assert.equal(kindOf(src, "Rush"), "variable")
+	assert.equal(kindOf(src, "down"), "keyword")
+})
+
 test("multi-line block comments are split per line", () => {
 	const src = "(one\r\ntwo)\r\nShout 1\r\n"
 	const toks = computeTokens(src).filter(t => tokenTypes[t.type] === "comment")

@@ -118,8 +118,8 @@ Enlistment {
 }
 
 Crement {
-	Build variable (Comma? Up)+
-	| Knock variable (Comma? Down)+
+	Build target (Comma? Up)+
+	| Knock target (Comma? Down)+
 }
 
 Mutation {

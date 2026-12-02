@@ -419,9 +419,9 @@ indexes <IEnumerable<Expression>>
 
 
 crement <Crement>
-	= build _ v:variable_or_error t:((_? ',')? _? up)+
+	= build _ v:assignable_or_error t:((_? ',')? _? up)+
 		{ new Crement(v, t.Count) }
-	/ knock _ v:variable_or_error t:((_? ',')? _? down)+
+	/ knock _ v:assignable_or_error t:((_? ',')? _? down)+
 		{ new Crement(v, -t.Count) }
 
 mutator <Operator>

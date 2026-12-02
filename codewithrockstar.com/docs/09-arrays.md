@@ -44,6 +44,10 @@ You can use indexes to read characters from strings, and extract bits from numbe
 
 {% rockstar_include indexers-for-scalar-types.rock %}
 
+You can increment and decrement individual array elements with `build ... up` and `knock ... down`, the same way you would a plain variable. If the element (or variable) is `null` or `mysterious`, it's treated as zero, so you don't need to initialise it first:
+
+{% rockstar_include increment-array-elements.rock %}
+
 Trying to assign an indexed value to an existing variable which is not an array will cause an error:
 
 {% rockstar_include invalid-assignment.rock %}

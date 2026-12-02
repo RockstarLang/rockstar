@@ -498,6 +498,9 @@
     <None Update="programs\examples\09-arrays\indexers-for-scalar-types.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="programs\examples\09-arrays\increment-array-elements.rock">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="programs\examples\09-arrays\invalid-assignment.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

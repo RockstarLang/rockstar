@@ -12,7 +12,7 @@ public class Program {
 	}
 
 	public StringBuilder Print(StringBuilder sb) {
-		foreach (var block in Blocks) block.PrintTopLevel(sb);
+		foreach (var block in Blocks) block.Print(sb.AppendLine("block:"));
 		return sb;
 	}
 

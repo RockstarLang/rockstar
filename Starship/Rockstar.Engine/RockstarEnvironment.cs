@@ -102,8 +102,16 @@ public class RockstarEnvironment(IRockstarIO io) {
 		};
 	}
 
-	public Result Execute(Program program)
-		=> program.Blocks.Aggregate(Result.Unknown, (_, block) => Execute(block));
+	// A break, continue, return or exit that escapes a top-level block ends the program,
+	// so a blank line between blocks behaves the same as no blank line.
+	public Result Execute(Program program) {
+		var result = Result.Unknown;
+		foreach (var block in program.Blocks) {
+			result = Execute(block);
+			if (result.WhatToDo is not (WhatToDo.Next or WhatToDo.Unknown)) return result;
+		}
+		return result;
+	}
 
 	internal Result Execute(Block block) {
 		var result = Result.Unknown;

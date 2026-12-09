@@ -1227,6 +1227,18 @@
     <None Update="programs\fixtures\loops\continue-on-last-iteration.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="programs\fixtures\flow-control\break-at-top-level-across-blocks.rock">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="programs\fixtures\flow-control\continue-at-top-level-across-blocks.rock">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="programs\fixtures\flow-control\exit-across-blocks.rock">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="programs\fixtures\flow-control\multiple-blocks-all-run.rock">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="programs\fixtures\strings\string-literals.rock">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

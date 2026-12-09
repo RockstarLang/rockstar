@@ -1,0 +1,7 @@
+if true
+say 1 (prints: 1)
+continue
+say 2
+end
+
+say 3

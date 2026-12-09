@@ -1,0 +1,52 @@
+(prints: 0\n1\n2\n3\n4\n5\n6\n7\n8)
+if true
+say 0
+x is 0
+while x is less than 1
+x is with 1
+if x is 1 continue
+end
+say 1
+y is 0
+until y is 1
+y is with 1
+continue
+end
+say 2
+for counter in 3
+if counter is 2 continue
+end
+say 3
+the list is 1
+rock the list with 2
+for item of the list
+continue
+end
+say 4
+for thing in the list
+if thing is 2
+continue
+end
+end
+say 5
+end
+
+Midnight takes your heart
+while your heart is greater than 0
+let your heart be without 1
+continue
+end
+give back 6
+
+say Midnight taking 3
+
+the outer is 0
+while the outer is less than 2
+the outer is with 1
+the inner is 0
+while the inner is less than 1
+the inner is with 1
+continue
+end
+say the outer + 6
+end

@@ -355,7 +355,7 @@ public class RockstarEnvironment(IRockstarIO io) {
 				case WhatToDo.Return: return result;
 			}
 		}
-		return result;
+		return EndOfLoop(result);
 	}
 
 	private Result ForOfLoop(ForOfLoop loop) {
@@ -373,7 +373,7 @@ public class RockstarEnvironment(IRockstarIO io) {
 				case WhatToDo.Return: return result;
 			}
 		}
-		return result;
+		return EndOfLoop(result);
 	}
 
 	private Result Loop(Loop loop) {
@@ -387,8 +387,13 @@ public class RockstarEnvironment(IRockstarIO io) {
 				case WhatToDo.Return: return result;
 			}
 		}
-		return result;
+		return EndOfLoop(result);
 	}
+
+	// A continue on the final iteration leaves Skip in result after the loop exits;
+	// consume it here so it does not escape and cut short the enclosing block.
+	private static Result EndOfLoop(Result result)
+		=> result.WhatToDo == WhatToDo.Skip ? new(result.Value) : result;
 
 	public Value Eval(Expression expression) => expression switch {
 		Value value => value,

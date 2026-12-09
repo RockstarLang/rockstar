@@ -1224,6 +1224,9 @@
     <None Update="programs\fixtures\loops\assignment-inside-loop.rock">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="programs\fixtures\loops\continue-on-last-iteration.rock">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="programs\fixtures\strings\string-literals.rock">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
